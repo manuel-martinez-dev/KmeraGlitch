@@ -327,7 +327,7 @@ Expect `200` + filename. Also: wrong token → `401`; GET → `405`. Don't run `
 
 ## Step 5 — Phone: HTTP Shortcuts widget
 
-> **Home: DONE and tested. Field: set up, not yet tested on the hotspot.**
+> **DONE.** Home and Field both tested: photos taken over home Wi-Fi and over the Pi hotspot (no service restart needed after the network switch).
 
 **Two shortcuts** (simplest; Android may not resolve `.local` names reliably):
 
@@ -350,6 +350,29 @@ For each (French UI labels in brackets, from the app's own translation files):
 Outdoors: join `KmeraGlitch` Wi-Fi first, then tap Field.
 
 The Step 1 test shortcut (GET) now gets `405`: harmless, and doubles as an "is the Pi there?" check.
+
+### Troubleshooting: phone can't join the hotspot
+
+Android only says "Impossible de se connecter au réseau Wi-Fi" (can't connect), which doesn't tell you the cause. Watch the Pi live while the phone tries:
+
+```bash
+journalctl -f --no-pager | grep --line-buffered -iE "AP-STA|DHCP"
+```
+
+- `AP-STA-CONNECTED`, then `DHCPACK` → the phone joined and got an address.
+- `AP-STA-POSSIBLE-PSK-MISMATCH` → the password the phone sends doesn't match the Pi's. Fix: set it again on the Pi (leading space, then `clear`), restart the hotspot, and forget + rejoin on the phone:
+
+  ```bash
+   sudo nmcli connection modify KmeraGlitch wifi-sec.psk "YOUR_PASS"
+  ```
+
+  ```bash
+  sudo nmcli connection up KmeraGlitch
+  ```
+
+- Nothing at all → the phone isn't reaching the Pi. Check `nmcli -t -f DEVICE,STATE,CONNECTION device` shows `wlan0:connected:KmeraGlitch`. If the phone tried before the hotspot was up, Android may block the network for a few minutes: turn phone Wi-Fi off and on, then try again.
+
+Stop the watch with Ctrl+C. Back to home Wi-Fi: `sudo nmcli connection up "HOME_CONN_NAME"`.
 
 ---
 
@@ -382,5 +405,5 @@ HTTP Shortcuts passed the Step 1 test, so this is only needed if the phone keeps
 1. Step 1 test (10 min) → decides HTTP Shortcuts vs APK. **DONE: passed, HTTP Shortcuts chosen.**
 2. Step 2 permanent network config + DHCP reservation. **DONE: home-first / hotspot fallback verified; reservation skipped (router admin locked).**
 3. Step 3 `capture.py` tutorial + Step 4 token. **DONE: commit `4733488`, tested on laptop, Pi and phone.**
-4. Step 5 widgets. **Home DONE; Field set up, hotspot test pending.**
+4. Step 5 widgets. **DONE: Home and Field both tested.**
 5. (Optional) Step 6 APK
