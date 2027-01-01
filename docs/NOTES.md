@@ -22,9 +22,11 @@
 
 ## Future Upgrades
 
-### Shutter Button — Hardware Improvement
+### Shutter Button — Replaced by the Phone
 
-Current setup (breadboard + jumper wires) is prototype-only — fragile and not suitable for regular use.
+No suitable mechanical button was found, so the **phone is now the shutter**: an HTTP Shortcuts widget sends a POST to the Pi, over home Wi-Fi or, outdoors, the Pi's own `KmeraGlitch` hotspot. See [TRIGGER_WIFI.md](TRIGGER_WIFI.md) (Bluetooth fallback: [TRIGGER_BLUETOOTH.md](TRIGGER_BLUETOOTH.md)).
+
+The GPIO button code stays in `capture.py`, so a hardware button still works if one is ever wired. The breadboard + jumper wire setup was prototype-only. Hardware options, parked:
 
 **Option A: Pre-wired tactile button (solderless)**
 - A tactile button with wires already attached, plugs directly onto GPIO pins
@@ -37,7 +39,7 @@ Current setup (breadboard + jumper wires) is prototype-only — fragile and not 
 - Can be mounted through a case or enclosure
 - Most robust option for actual camera use
 
-Decision pending — need to buy. Option B preferred long-term once an enclosure for the Pi is decided on.
+Parked. If a hardware button comes back, Option B is still the pick, once an enclosure for the Pi is decided on.
 
 
 
