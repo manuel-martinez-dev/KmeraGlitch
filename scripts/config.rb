@@ -27,3 +27,10 @@
     #   ASCII_FONT = "/home/manuma/fonts/3d-isometric.ttf"
     #   ASCII_SCALE = 3
   end
+
+  # Glitch intensity presets: copy a column into Config above to try it, these are just for reference:
+  #                       mild      spicy     unhinged
+  # CHANNEL_SHIFT_MAX     24        100       250
+  # SCANLINE_COUNT        12..30    30..70    60..120
+  # SCANLINE_HEIGHT       8..120    20..300   40..600
+  # SCANLINE_MAX_SHIFT    400       1200      2300  (half the frame width)
